@@ -20,6 +20,7 @@ from omegaconf import OmegaConf
 
 from weathergen.common.config import timedelta_to_str
 from weathergen.datasets.data_reader_base import (
+    DTRange,
     DataReaderTimestep,
     ReaderData,
     TimeWindowHandler,
@@ -52,6 +53,17 @@ def _strip_zarr_suffix(value: Any) -> Any:
 
 class DataReaderAnemoi(DataReaderTimestep):
     "Wrapper for Anemoi datasets"
+
+    @override
+    def _get_dataset_idxs(self, idx: TIndex) -> tuple[NDArray[np.int64], DTRange]:
+        window = self.time_window_handler.window(idx)
+        if self.ds is None:
+            return np.array([], dtype=np.int64), window
+
+        dates = np.asarray(self.ds.dates)
+        start_idx = np.searchsorted(dates, window.start, side="left")
+        end_idx = np.searchsorted(dates, window.end, side="left")
+        return np.arange(start_idx, end_idx, dtype=np.int64), window
 
     def __init__(
         self,

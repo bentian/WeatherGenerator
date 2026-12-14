@@ -1,0 +1,35 @@
+TAIPOWER:
+  type: anemoi
+  stream_id: 2
+  filenames: [/lfs/home/ban/anemoi_zarr/archive/anemoi_taipower_201101-202512_1D.zarr]
+  loss_weight: 1.0
+
+  source: []
+  target: [power]
+
+  forcing: false
+  diagnostic: true
+  frequency: "24:00:00"
+
+  token_size: 8
+  tokenize_spacetime: true
+  max_num_targets: -1
+
+  embed:
+    net: transformer
+    num_tokens: 1
+    num_heads: 8
+    dim_embed: 256
+    num_blocks: 2
+
+  embed_target_coords:
+    net: linear
+    dim_embed: 256
+
+  target_readout:
+    num_layers: 2
+    num_heads: 4
+
+  pred_head:
+    ens_size: 1
+    num_layers: 1

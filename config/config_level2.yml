@@ -1,0 +1,45 @@
+# Experiment override for ERA5 source -> TW observations target.
+# Unspecified model settings are inherited from default_config.yml.
+
+streams_directory: "./config/streams/level2/"
+
+training_config:
+  training_mode: ["masking"]
+  num_mini_epochs: 16
+  samples_per_mini_epoch: 4096
+  shuffle: true
+
+  # Assumed split: train 2016-2017, validate 2018.
+  start_date: 2016-01-01T00:00
+  end_date: 2017-12-31T00:00
+  time_window_step: "24:00:00"
+  time_window_len: "24:00:00"
+
+  losses:
+    physical:
+      type: LossPhysical
+      loss_fcts:
+        mse: {}
+
+  # Same-time source-to-target task; use spatial masking for the input context.
+  model_input:
+    forecasting:
+      masking_strategy: healpix
+      masking_strategy_config:
+        rate: 0.7
+        hl_mask: 2
+        rate_sampling: false
+
+  forecast:
+    time_step: "24:00:00"
+    offset: 0
+    num_steps: 0
+    policy: fixed
+
+validation_config:
+  samples_per_mini_epoch: 256
+  shuffle: false
+  start_date: 2018-01-01T00:00
+  end_date: 2018-12-31T00:00
+  time_window_step: "24:00:00"
+  time_window_len: "24:00:00"

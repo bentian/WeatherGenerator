@@ -1,0 +1,10 @@
+# Directory where run outputs (results/<run_id>/, checkpoints, logs) are saved
+path_shared_working_dir: "/home/bentian1/workspace/wegen/runs"
+
+# Search paths for dataset files (e.g. Anemoi Zarr / obs datasets)
+data_paths:
+  - "/home/bentian1/workspace/wegen/zarr"
+
+# Optional (discarded from the merged config before saving)
+# secrets:
+#   wandb_api_key: "..."

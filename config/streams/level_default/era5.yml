@@ -1,0 +1,35 @@
+ERA5:
+  type: anemoi
+  stream_id: 0
+  filenames: [/home/bentian1/workspace/wegen/zarr/anemoi_era5_201601-201812_1D.zarr]
+  loss_weight: 1.0
+
+  source: [z_500, t_850, q_850, u_850, v_850, t2m]
+  target: []
+
+  forcing: true
+  diagnostic: false
+  frequency: "24:00:00"
+
+  token_size: 8
+  tokenize_spacetime: true
+  max_num_targets: -1
+
+  embed:
+    net: transformer
+    num_tokens: 1
+    num_heads: 8
+    dim_embed: 256
+    num_blocks: 2
+
+  embed_target_coords:
+    net: linear
+    dim_embed: 256
+
+  target_readout:
+    num_layers: 2
+    num_heads: 4
+
+  pred_head:
+    ens_size: 1
+    num_layers: 1

@@ -1,7 +1,7 @@
 SMAP:
   type: anemoi
   stream_id: 1
-  filenames: [/lfs/home/ban/anemoi_zarr/archive/anemoi_smap_201601-201812_1D.zarr]
+  filenames: [anemoi_smap_201601-201812_1D.zarr]
   loss_weight: 1.0
 
   source: [smap]

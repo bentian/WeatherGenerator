@@ -28,7 +28,7 @@ from omegaconf.omegaconf import open_dict
 from weathergen.common.io import StoreType
 from weathergen.common.paths import _REPO_ROOT, get_wg_private_path
 
-_DEFAULT_CONFIG_PTH = _REPO_ROOT / "config" / "config_level_default.yml"
+_DEFAULT_CONFIG_PTH = _REPO_ROOT / "config" / "default_config.yml"
 
 _DATETIME_TYPE_NAME = "datetime"  # Names for custom resolvers used in Omegaconf
 _TIMEDELTA_TYPE_NAME = "timedelta"

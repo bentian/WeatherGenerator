@@ -1,7 +1,7 @@
 ERA5:
   type: anemoi
   stream_id: 0
-  filenames: [/lfs/home/ban/anemoi_zarr/archive/anemoi_era5_201601-201812_1D.zarr]
+  filenames: [anemoi_era5_201601-201812_1D.zarr]
   loss_weight: 1.0
 
   source: [z_500, t_850, q_850, u_850, v_850, t2m]

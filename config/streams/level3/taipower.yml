@@ -1,7 +1,7 @@
 TAIPOWER:
   type: anemoi
   stream_id: 2
-  filenames: [/lfs/home/ban/anemoi_zarr/archive/anemoi_taipower_201101-202512_1D.zarr]
+  filenames: [anemoi_taipower_201101-202512_1D.zarr]
   loss_weight: 1.0
 
   source: []
